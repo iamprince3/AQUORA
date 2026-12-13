@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="380" viewBox="0 0 1120 380" aria-label="AQUORA separate native and Python control loops" role="img">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L9 4 0 8Z" fill="#15765e"/></marker></defs>
+<rect width="1120" height="380" rx="20" fill="#f4f8f5"/>
+<g font-family="Segoe UI,system-ui,sans-serif"><text x="27" y="38" fill="#155043" font-size="16" letter-spacing="3">AQUORA  /  ARCHITECTURE  /  FIGURE 1.1</text>
+<rect x="26" y="62" width="1068" height="120" rx="12" fill="#e3f2ec"/><rect x="26" y="228" width="1068" height="120" rx="12" fill="#e3f2ec"/>
+<g fill="#163d34" font-weight="700" font-size="18"><text x="48" y="92">A · Native CODESYS simulation</text><text x="48" y="259">B · Independent Python simulation</text></g>
+<g fill="#fff" stroke="#a1c8b9"><rect x="48" y="110" width="220" height="53" rx="8"/><rect x="328" y="110" width="245" height="53" rx="8"/><rect x="635" y="110" width="425" height="53" rx="8"/><rect x="48" y="278" width="220" height="53" rx="8"/><rect x="328" y="278" width="245" height="53" rx="8"/><rect x="635" y="278" width="425" height="53" rx="8"/></g>
+<g fill="#173d33" font-size="17"><text x="66" y="143">Cyclic task · 100 ms</text><text x="346" y="143">PLC_PRG · ST model</text><text x="652" y="143">Native HMI, virtual instruments and alarm word</text><text x="66" y="311">Local browser dashboard</text><text x="346" y="311">Loopback JSON · LoggedTwin</text><text x="652" y="311">Python model and SQLite historian / CSV</text></g>
+<g fill="none" stroke="#15765e" stroke-width="2.5" marker-end="url(#arr)"><path d="M270 136h51"/><path d="M575 136h53"/><path d="M270 304h51"/><path d="M575 304h53"/></g>
+<path d="M50 205h1020" stroke="#7aa997" stroke-dasharray="3 8"/><rect x="390" y="189" width="340" height="31" rx="6" fill="#f4f8f5"/><text x="560" y="211" text-anchor="middle" fill="#386653" font-size="15">NO LIVE LINK OR SHARED DATA STORE</text></g></svg>

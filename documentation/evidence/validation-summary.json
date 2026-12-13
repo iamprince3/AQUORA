@@ -1,0 +1,74 @@
+{
+  "scope": "Independent Python model only; not PLC connectivity or physical plant validation",
+  "reference_horizon_s": 300,
+  "initial_level_m": 1,
+  "setpoint_m": 2.5,
+  "peak_level_m": 2.617899506591553,
+  "overshoot_percent_of_step": 7.859967106103542,
+  "settling_s_observed_through_300s": 107.2,
+  "level_at_180s_m": 2.5054379831247244,
+  "reference_max_balance_error_m3": 1.7053025658242404e-13,
+  "high_alarm_s": 350.0,
+  "stress_scenarios": 40,
+  "stress_steps": 40000,
+  "stress_max_balance_error_m3": 5.577760475716786e-13,
+  "passed": 11,
+  "total": 11,
+  "checks": [
+    {
+      "test": "PI tracking at 180 s",
+      "passed": true,
+      "detail": "2.505438 m"
+    },
+    {
+      "test": "Settling within +/-0.05 m through 300 s",
+      "passed": true,
+      "detail": "107.2 simulated s"
+    },
+    {
+      "test": "Downstream analytical levels at 300 s",
+      "passed": true,
+      "detail": "[4.000000000000558, 3.999999999999891]"
+    },
+    {
+      "test": "Reference run volume balance",
+      "passed": true,
+      "detail": "1.705e-13 m^3"
+    },
+    {
+      "test": "PI output bounds",
+      "passed": true,
+      "detail": "0 to 0.2 m^3/s"
+    },
+    {
+      "test": "High-level alarm onset",
+      "passed": true,
+      "detail": "350.0 simulated s"
+    },
+    {
+      "test": "Extended run capacity and balance",
+      "passed": true,
+      "detail": "1000 s; residual 4.647e-12"
+    },
+    {
+      "test": "Seeded virtual-flow stress checks",
+      "passed": true,
+      "detail": "40 experiments / 40000 steps; residual 5.578e-13"
+    },
+    {
+      "test": "Combined fault mask",
+      "passed": true,
+      "detail": "mask=12"
+    },
+    {
+      "test": "Acknowledgement does not clear active faults",
+      "passed": true,
+      "detail": "mask=12"
+    },
+    {
+      "test": "Fault clearance",
+      "passed": true,
+      "detail": "mask=0"
+    }
+  ]
+}

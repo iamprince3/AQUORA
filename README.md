@@ -6,7 +6,9 @@
 
 <p align="center"><strong>CODESYS · Structured Text · Python · SQLite · Virtual HMI</strong></p>
 
-[Start the simulator](#run-locally) · [Validation results](#engineering-validation) · [Screenshot gallery](#screenshots-and-runtime-evidence) · [Model and architecture](docs/architecture/README.md)
+[Engineering manual](documentation/README.md) · [Download consolidated PDF](documentation/AQUORA_Engineering_Manual.pdf) · [Start the simulator](#run-locally) · [Validation results](#engineering-validation) · [Screenshot gallery](documentation/10-media-and-gallery.md)
+
+The [engineering documentation](documentation/README.md) includes annotated CODESYS Structured Text, virtual instrumentation and a native HMI guide, equations and controller validation, Python operator instructions, SQLite/API reference, fault diagnostics, and a development roadmap. The earlier [technical report](docs/AQUORA_Technical_Report.pdf) remains available as a baseline archive.
 
 ## What AQUORA demonstrates
 
@@ -58,7 +60,7 @@ The screenshots below are original development captures. They show individual si
 
 ### Documentary and preview scope
 
-A separate AQUORA documentary or teaser MP4 was not found in the supplied package or scoped local search. The embedded animations are genuine Python runtime excerpts, not replacements labelled as documentary footage. Native CODESYS HMI, configuration and alarm evidence is provided through the genuine screenshots and the offline build transcript; no continuous native recording was verified.
+See the [media and documentary notes](documentation/10-media-and-gallery.md) for reviewed footage, publication scope, captions and the full gallery. The embedded animations are genuine Python runtime excerpts. The native CODESYS evidence includes selected historical screenshots and an offline build, not a newly verified continuous native recording.
 
 ## Engineering validation
 
@@ -71,7 +73,7 @@ A separate AQUORA documentary or teaser MP4 was not found in the supplied packag
 | Level at 180 simulated seconds | **2.505438 m** |
 | Extended automatic run | High-level alarm at **350 simulated seconds** while downstream tanks continue to fill |
 
-These are **Python simulation measurements**, not timing measurements from a physical plant or a live PLC. See the captured test evidence in [testing/](testing/). The GitHub workflow tests Python only, not CODESYS.
+These are **Python simulation measurements**, not timing measurements from a physical plant or a live PLC. See the [fresh validation runs, case table and response graphs](documentation/08-validation.md) and earlier [browser evidence](testing/browser-rerun.txt). The GitHub workflow tests Python only, not CODESYS.
 
 ## Run locally
 

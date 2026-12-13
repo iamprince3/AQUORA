@@ -1,0 +1,16 @@
+AQUORA independent simulator; fresh isolated rerun on 2026-12-13
+Python 3.14.7 / Windows / no CODESYS or hardware connection.
+PASS | PI tracking at 180 s | 2.505438 m
+PASS | Settling within +/-0.05 m through 300 s | 107.2 simulated s
+PASS | Downstream analytical levels at 300 s | [4.000000000000558, 3.999999999999891]
+PASS | Reference run volume balance | 1.705e-13 m^3
+PASS | PI output bounds | 0 to 0.2 m^3/s
+PASS | High-level alarm onset | 350.0 simulated s
+PASS | Extended run capacity and balance | 1000 s; residual 4.647e-12
+PASS | Seeded virtual-flow stress checks | 40 experiments / 40000 steps; residual 5.578e-13
+PASS | Combined fault mask | mask=12
+PASS | Acknowledgement does not clear active faults | mask=12
+PASS | Fault clearance | mask=0
+
+11/11 M10 checks passed. Reports: [isolated working directory]\validation
+Peak: 2.617900 m; overshoot: 7.860%; observed settling: 107.2 s
