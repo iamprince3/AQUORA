@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.sqlite*
+*.db
+*.opt
+*.precompilecache
+*.compileinfo
+*.bootinfo*
+*.project.~*
+scada/data/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+test_alarm_transition_and_ack (test_historian.TestHistorian.test_alarm_transition_and_ack) ... ok
+test_csv (test_historian.TestHistorian.test_csv) ... ok
+test_paused_no_duplicate_samples (test_historian.TestHistorian.test_paused_no_duplicate_samples) ... ok
+test_reopen (test_historian.TestHistorian.test_reopen) ... ok
+test_reset_retains_history (test_historian.TestHistorian.test_reset_retains_history) ... ok
+test_sample_cadence (test_historian.TestHistorian.test_sample_cadence) ... ok
+test_bounds_and_balance (test_model.TestTwin.test_bounds_and_balance) ... ok
+test_config_guard (test_model.TestTwin.test_config_guard) ... ok
+test_fault_ack (test_model.TestTwin.test_fault_ack) ... ok
+test_flow_fault (test_model.TestTwin.test_flow_fault) ... ok
+test_high_alarm (test_model.TestTwin.test_high_alarm) ... ok
+test_initial (test_model.TestTwin.test_initial) ... ok
+test_invalid_range (test_model.TestTwin.test_invalid_range) ... ok
+test_manual (test_model.TestTwin.test_manual) ... ok
+test_pi (test_model.TestTwin.test_pi) ... ok
+test_stop_reset (test_model.TestTwin.test_stop_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.180s
+
+OK

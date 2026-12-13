@@ -1,0 +1,15 @@
+AQUORA independent dashboard QA
+Windows / Python 3.14.7 / Chrome Chromium via Playwright; isolated copy; no PLC connection.
+
+PASS: dashboard loads; process diagram and fresh SQLite historian render.
+PASS: Start uses automatic PI mode and natural browser tick advances time; accelerated capture used the same actual tick action.
+PASS: Stop / Apply settings switches to Manual; Start reflects Manual mode.
+PASS: two synthetic faults appear and acknowledge without clearing active bits; disabling injections clears them.
+PASS: prior experiment survives reset; four historian series and ACK history render; both browser CSV downloads parse and match the selected run.
+PASS: no uncaught browser JavaScript exceptions in desktop flows.
+PASS: genuine accelerated browser-frame WebP decodes 19 frames at 1120x784; 566,378 bytes; first and last frames differ.
+PASS: samples persist across application restart; 390px mobile emulation without horizontal overflow.
+
+Not tested: physical mobile, Firefox/Safari, CODESYS HMI or any external I/O.
+
+Supplemental runtime media: fault-injection-and-acknowledgement.webp decodes 6 distinct genuine browser frames at 1392x466, 22,960 bytes. Shows clean state, level signal fault, addition of flow fault, acknowledgement retaining both fault bits, partial clearance, and full clearance. Holds edited for legibility; not real time.

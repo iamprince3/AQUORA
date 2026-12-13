@@ -1,0 +1,2506 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP22 Patch 5" creationDateTime="2026-12-13T12:55:52.0241509" />
+  <contentHeader name="AQUORA.project" modificationDateTime="2026-12-13T12:50:13.8751576">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="Device">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.1S" priority="1">
+            <pouInstance name="PLC_PRG" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="100" IntervalUnit="ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="true" Time="50" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+            </addData>
+          </task>
+          <task name="VISU_TASK" interval="PT0.1S" priority="31">
+            <pouInstance name="VisuElems.Visu_Prg" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="100" IntervalUnit="ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" />
+                </TaskSettings>
+              </data>
+            </addData>
+          </task>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PLC_PRG" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="Sim_Run">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Simulation controls </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="Sim_Reset">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Auto_Mode">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operating modes </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="State">
+                      <type>
+                        <INT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Run_Armed">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="System_Running">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Auto_Active">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Manual_Active">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Mode_Change_Pending">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Delta_Time">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.1" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Simulation timing </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="Simulation_Time">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Tank_Area">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="2.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank geometry </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="Tank_Height">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="5.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Tank_Capacity">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="10.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="TK101_Volume">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="2.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank volumes </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="TK102_Volume">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="2.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="TK103_Volume">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="2.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="TK101_Level">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank levels </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="TK102_Level">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="TK103_Level">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="TK101_Percent">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="20.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Tank percentages </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="TK102_Percent">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="20.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="TK103_Percent">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="20.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Auto_Q_In">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.1" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Automatic flow profile </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="Auto_Q_12">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.06" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Auto_Q_23">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.04" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Auto_Q_Out">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.02" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Manual_Q_In">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Manual flow commands </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="Manual_Q_12">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Manual_Q_23">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Manual_Q_Out">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Q_In">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Active virtual flows </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="Q_12">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Q_23">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Q_Out">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="DV_In">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Transferred volumes </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="DV_12">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="DV_23">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="DV_Out">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="P101_Active">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Virtual equipment indicators </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="P102_Active">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="P103_Active">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Transfer23_Active">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Total_Volume">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="6.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Volume balance </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="Total_Inlet">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Total_Outlet">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Expected_Volume">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="6.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Balance_Error">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Balance_OK">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="FT101_PV">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Virtual measurements </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="FT102_PV">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="FT103_PV">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="FT104_PV">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PT101_PV">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="AIT101_PV">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="7.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="LT101_mA">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="4.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Virtual current signals </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="LT102_mA">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="4.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="LT103_mA">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="4.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="FT101_mA">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="4.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="FT102_mA">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="4.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="FT103_mA">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="4.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="FT104_mA">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="4.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PT101_mA">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="4.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="AIT101_mA">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="4.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Flow_Range">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.2" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Instrument ranges </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="Pressure_Range">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="5.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PH_Range">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="14.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Instruments_OK">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="LT101_Scaled">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Scaled engineering values </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="LT102_Scaled">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="LT103_Scaled">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="FT101_Scaled">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="FT102_Scaled">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="FT103_Scaled">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="FT104_Scaled">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PT101_Scaled">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="AIT101_Scaled">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Scaling_Tolerance">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1E-06" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Model validation </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="LT101_Error">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="LT102_Error">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="LT103_Error">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Scaling_OK">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Model_OK">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Enable">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> M05 - Virtual PID Controller </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="PID_Active">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Setpoint">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="2.5" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_SP_Active">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="2.5" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_PV">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Previous_PV">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Error">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Kp">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.16" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Ki">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0032" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Kd">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_P">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_I">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_D">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_I_Candidate">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Bias">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.06" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Raw_Output">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Output">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Output_Percent">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Min">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Max">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.2" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Saturated">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_AntiWindup">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Tolerance">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.05" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Performance indicators </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="PID_At_Setpoint">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_Absolute_Error">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="PID_IAE">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="HMI_System_Status">
+                      <type>
+                        <string length="30" />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="'STOPPED'" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> HMI status messages </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="HMI_Mode_Status">
+                      <type>
+                        <string length="30" />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="'IDLE'" />
+                      </initialValue>
+                    </variable>
+                    <variable name="HMI_Model_Status">
+                      <type>
+                        <string length="30" />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="'CHECKING'" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Inject_LT101_Fault">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> AQUORA M07 - Virtual Fault Diagnostics 
+ Virtual fault injection commands </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="Inject_Flow_Fault">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Diag_LT101_mA">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="4.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Independent diagnostic feedback signals </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="Diag_FT101_PV">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Diag_Flow_Error">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_High_Limit">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="90.0" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Diagnostic thresholds </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="Alarm_Low_Limit">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="10.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_Flow_Tolerance">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.01" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_PID_Tolerance">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.2" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Diag_PID_Time">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_High_Level">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Individual alarms </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="Alarm_Low_Level">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_Sensor_Fault">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_Flow_Fault">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_Model_Fault">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_PID_Deviation">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_Active">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarm management </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="Alarm_Acknowledge">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_Unacknowledged">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_Count">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_Mask">
+                      <type>
+                        <WORD />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_Previous_Mask">
+                      <type>
+                        <WORD />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_New_Mask">
+                      <type>
+                        <WORD />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Alarm_Last_Time">
+                      <type>
+                        <LREAL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="0.0" />
+                      </initialValue>
+                    </variable>
+                    <variable name="Diagnostics_OK">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Diagnostic status </xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="Diagnostics_Status">
+                      <type>
+                        <string length="40" />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="'NORMAL'" />
+                      </initialValue>
+                    </variable>
+                    <addData>
+                      <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                        <InterfaceAsPlainText>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PLC_PRG
+VAR
+    (* Simulation controls *)
+    Sim_Run : BOOL := FALSE;
+    Sim_Reset : BOOL := FALSE;
+
+    (* Operating modes *)
+    Auto_Mode : BOOL := TRUE;
+    State : INT := 0;
+    Run_Armed : BOOL := TRUE;
+
+    System_Running : BOOL := FALSE;
+    Auto_Active : BOOL := FALSE;
+    Manual_Active : BOOL := FALSE;
+    Mode_Change_Pending : BOOL := FALSE;
+
+    (* Simulation timing *)
+    Delta_Time : LREAL := 0.1;
+    Simulation_Time : LREAL := 0.0;
+
+    (* Tank geometry *)
+    Tank_Area : LREAL := 2.0;
+    Tank_Height : LREAL := 5.0;
+    Tank_Capacity : LREAL := 10.0;
+
+    (* Tank volumes *)
+    TK101_Volume : LREAL := 2.0;
+    TK102_Volume : LREAL := 2.0;
+    TK103_Volume : LREAL := 2.0;
+
+    (* Tank levels *)
+    TK101_Level : LREAL := 1.0;
+    TK102_Level : LREAL := 1.0;
+    TK103_Level : LREAL := 1.0;
+
+    (* Tank percentages *)
+    TK101_Percent : LREAL := 20.0;
+    TK102_Percent : LREAL := 20.0;
+    TK103_Percent : LREAL := 20.0;
+
+    (* Automatic flow profile *)
+    Auto_Q_In : LREAL := 0.10;
+    Auto_Q_12 : LREAL := 0.06;
+    Auto_Q_23 : LREAL := 0.04;
+    Auto_Q_Out : LREAL := 0.02;
+
+    (* Manual flow commands *)
+    Manual_Q_In : LREAL := 0.0;
+    Manual_Q_12 : LREAL := 0.0;
+    Manual_Q_23 : LREAL := 0.0;
+    Manual_Q_Out : LREAL := 0.0;
+
+    (* Active virtual flows *)
+    Q_In : LREAL := 0.0;
+    Q_12 : LREAL := 0.0;
+    Q_23 : LREAL := 0.0;
+    Q_Out : LREAL := 0.0;
+
+    (* Transferred volumes *)
+    DV_In : LREAL := 0.0;
+    DV_12 : LREAL := 0.0;
+    DV_23 : LREAL := 0.0;
+    DV_Out : LREAL := 0.0;
+
+    (* Virtual equipment indicators *)
+    P101_Active : BOOL := FALSE;
+    P102_Active : BOOL := FALSE;
+    P103_Active : BOOL := FALSE;
+    Transfer23_Active : BOOL := FALSE;
+
+    (* Volume balance *)
+    Total_Volume : LREAL := 6.0;
+    Total_Inlet : LREAL := 0.0;
+    Total_Outlet : LREAL := 0.0;
+    Expected_Volume : LREAL := 6.0;
+    Balance_Error : LREAL := 0.0;
+    Balance_OK : BOOL := TRUE;
+
+    (* Virtual measurements *)
+    FT101_PV : LREAL := 0.0;
+    FT102_PV : LREAL := 0.0;
+    FT103_PV : LREAL := 0.0;
+    FT104_PV : LREAL := 0.0;
+
+    PT101_PV : LREAL := 1.0;
+    AIT101_PV : LREAL := 7.0;
+
+    (* Virtual current signals *)
+    LT101_mA : LREAL := 4.0;
+    LT102_mA : LREAL := 4.0;
+    LT103_mA : LREAL := 4.0;
+
+    FT101_mA : LREAL := 4.0;
+    FT102_mA : LREAL := 4.0;
+    FT103_mA : LREAL := 4.0;
+    FT104_mA : LREAL := 4.0;
+
+    PT101_mA : LREAL := 4.0;
+    AIT101_mA : LREAL := 4.0;
+
+    (* Instrument ranges *)
+    Flow_Range : LREAL := 0.2;
+    Pressure_Range : LREAL := 5.0;
+    PH_Range : LREAL := 14.0;
+
+    Instruments_OK : BOOL := FALSE;
+
+    (* Scaled engineering values *)
+    LT101_Scaled : LREAL := 1.0;
+    LT102_Scaled : LREAL := 1.0;
+    LT103_Scaled : LREAL := 1.0;
+
+    FT101_Scaled : LREAL := 0.0;
+    FT102_Scaled : LREAL := 0.0;
+    FT103_Scaled : LREAL := 0.0;
+    FT104_Scaled : LREAL := 0.0;
+
+    PT101_Scaled : LREAL := 0.0;
+    AIT101_Scaled : LREAL := 0.0;
+
+    (* Model validation *)
+    Scaling_Tolerance : LREAL := 0.000001;
+
+    LT101_Error : LREAL := 0.0;
+    LT102_Error : LREAL := 0.0;
+    LT103_Error : LREAL := 0.0;
+
+    Scaling_OK : BOOL := FALSE;
+    Model_OK : BOOL := FALSE;
+
+    (* M05 - Virtual PID Controller *)
+    PID_Enable : BOOL := TRUE;
+    PID_Active : BOOL := FALSE;
+
+    PID_Setpoint : LREAL := 2.5;
+    PID_SP_Active : LREAL := 2.5;
+    PID_PV : LREAL := 1.0;
+    PID_Previous_PV : LREAL := 1.0;
+    PID_Error : LREAL := 0.0;
+
+    PID_Kp : LREAL := 0.16;
+    PID_Ki : LREAL := 0.0032;
+    PID_Kd : LREAL := 0.0;
+
+    PID_P : LREAL := 0.0;
+    PID_I : LREAL := 0.0;
+    PID_D : LREAL := 0.0;
+
+    PID_I_Candidate : LREAL := 0.0;
+    PID_Bias : LREAL := 0.06;
+
+    PID_Raw_Output : LREAL := 0.0;
+    PID_Output : LREAL := 0.0;
+    PID_Output_Percent : LREAL := 0.0;
+
+    PID_Min : LREAL := 0.0;
+    PID_Max : LREAL := 0.2;
+
+    PID_Saturated : BOOL := FALSE;
+    PID_AntiWindup : BOOL := FALSE;
+
+    (* Performance indicators *)
+    PID_Tolerance : LREAL := 0.05;
+    PID_At_Setpoint : BOOL := FALSE;
+    PID_Absolute_Error : LREAL := 0.0;
+    PID_IAE : LREAL := 0.0;
+    (* HMI status messages *)
+    HMI_System_Status : STRING(30) := 'STOPPED';
+    HMI_Mode_Status : STRING(30) := 'IDLE';
+    HMI_Model_Status : STRING(30) := 'CHECKING';
+	    (* AQUORA M07 - Virtual Fault Diagnostics *)
+
+    (* Virtual fault injection commands *)
+    Inject_LT101_Fault : BOOL := FALSE;
+    Inject_Flow_Fault : BOOL := FALSE;
+
+    (* Independent diagnostic feedback signals *)
+    Diag_LT101_mA : LREAL := 4.0;
+    Diag_FT101_PV : LREAL := 0.0;
+    Diag_Flow_Error : LREAL := 0.0;
+
+    (* Diagnostic thresholds *)
+    Alarm_High_Limit : LREAL := 90.0;
+    Alarm_Low_Limit : LREAL := 10.0;
+    Alarm_Flow_Tolerance : LREAL := 0.01;
+    Alarm_PID_Tolerance : LREAL := 0.20;
+    Diag_PID_Time : LREAL := 0.0;
+
+    (* Individual alarms *)
+    Alarm_High_Level : BOOL := FALSE;
+    Alarm_Low_Level : BOOL := FALSE;
+    Alarm_Sensor_Fault : BOOL := FALSE;
+    Alarm_Flow_Fault : BOOL := FALSE;
+    Alarm_Model_Fault : BOOL := FALSE;
+    Alarm_PID_Deviation : BOOL := FALSE;
+
+    (* Alarm management *)
+    Alarm_Active : BOOL := FALSE;
+    Alarm_Acknowledge : BOOL := FALSE;
+    Alarm_Unacknowledged : BOOL := FALSE;
+
+    Alarm_Count : UDINT := 0;
+    Alarm_Mask : WORD := 0;
+    Alarm_Previous_Mask : WORD := 0;
+    Alarm_New_Mask : WORD := 0;
+
+    Alarm_Last_Time : LREAL := 0.0;
+
+    (* Diagnostic status *)
+    Diagnostics_OK : BOOL := TRUE;
+    Diagnostics_Status : STRING(40) := 'NORMAL';
+END_VAR</xhtml>
+                        </InterfaceAsPlainText>
+                      </data>
+                    </addData>
+                  </localVars>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">(* AQUORA M01 TO M05 *)
+(* SOFTWARE SIMULATION ONLY *)
+
+Tank_Capacity := Tank_Area * Tank_Height;
+
+
+(* SECTION 1 - STATE MACHINE *)
+
+IF Sim_Reset THEN
+
+    State := 0;
+    Run_Armed := FALSE;
+
+ELSIF NOT Sim_Run THEN
+
+    State := 0;
+    Run_Armed := TRUE;
+
+ELSE
+
+    CASE State OF
+
+        0:
+            IF Run_Armed THEN
+                IF Auto_Mode THEN
+                    State := 10;
+                ELSE
+                    State := 20;
+                END_IF;
+            END_IF;
+
+        10:
+            State := 10;
+
+        20:
+            State := 20;
+
+    ELSE
+        State := 0;
+        Run_Armed := FALSE;
+
+    END_CASE;
+
+END_IF;
+
+Auto_Active := State = 10;
+Manual_Active := State = 20;
+
+System_Running :=
+    Auto_Active OR Manual_Active;
+
+Mode_Change_Pending :=
+    (Auto_Active AND NOT Auto_Mode)
+    OR
+    (Manual_Active AND Auto_Mode);
+
+
+(* SECTION 2 - PID CONTROLLER *)
+
+PID_Active := Auto_Active AND PID_Enable;
+
+PID_SP_Active :=
+    LIMIT(0.5, PID_Setpoint, 4.5);
+
+PID_PV := LT101_Scaled;
+
+PID_Error := PID_SP_Active - PID_PV;
+
+PID_Bias :=
+    LIMIT(0.0, Auto_Q_12, Flow_Range);
+
+PID_Max := Flow_Range;
+
+IF Sim_Reset THEN
+
+    PID_P := 0.0;
+    PID_I := 0.0;
+    PID_D := 0.0;
+
+    PID_I_Candidate := 0.0;
+    PID_Raw_Output := 0.0;
+    PID_Output := 0.0;
+
+    PID_IAE := 0.0;
+
+    PID_Saturated := FALSE;
+    PID_AntiWindup := FALSE;
+
+ELSIF PID_Active AND (Delta_Time &gt; 0.0) THEN
+
+    (* Proportional term *)
+
+    PID_P := PID_Kp * PID_Error;
+
+    (* Derivative on measurement *)
+
+    PID_D := -PID_Kd *
+        (PID_PV - PID_Previous_PV)
+        / Delta_Time;
+
+    (* Candidate integral term *)
+
+    PID_I_Candidate :=
+        PID_I +
+        PID_Ki * PID_Error * Delta_Time;
+
+    PID_Raw_Output :=
+        PID_Bias +
+        PID_P +
+        PID_I_Candidate +
+        PID_D;
+
+    (* Conditional integration anti-windup *)
+
+    IF
+        ((PID_Raw_Output &gt;= PID_Min)
+        AND
+        (PID_Raw_Output &lt;= PID_Max))
+
+        OR
+
+        ((PID_Raw_Output &gt; PID_Max)
+        AND
+        (PID_Error &lt; 0.0))
+
+        OR
+
+        ((PID_Raw_Output &lt; PID_Min)
+        AND
+        (PID_Error &gt; 0.0))
+
+    THEN
+
+        PID_I := PID_I_Candidate;
+        PID_AntiWindup := FALSE;
+
+    ELSE
+
+        PID_AntiWindup := TRUE;
+
+    END_IF;
+
+    (* Final controller output *)
+
+    PID_Raw_Output :=
+        PID_Bias + PID_P + PID_I + PID_D;
+
+    PID_Output :=
+        LIMIT(
+            PID_Min,
+            PID_Raw_Output,
+            PID_Max
+        );
+
+    PID_Saturated :=
+        (PID_Raw_Output &gt; PID_Max)
+        OR
+        (PID_Raw_Output &lt; PID_Min);
+
+    (* Integral absolute error *)
+
+    PID_IAE :=
+        PID_IAE +
+        ABS(PID_Error) * Delta_Time;
+
+ELSE
+
+    PID_P := 0.0;
+    PID_I := 0.0;
+    PID_D := 0.0;
+
+    PID_I_Candidate := 0.0;
+    PID_Raw_Output := 0.0;
+    PID_Output := 0.0;
+
+    PID_Saturated := FALSE;
+    PID_AntiWindup := FALSE;
+
+END_IF;
+
+PID_Previous_PV := PID_PV;
+
+PID_Output_Percent :=
+    (PID_Output / Flow_Range) * 100.0;
+
+
+(* SECTION 3 - VIRTUAL FLOW COMMANDS *)
+
+CASE State OF
+
+    10:
+
+        IF PID_Enable THEN
+
+            Q_In := PID_Output;
+
+        ELSE
+
+            Q_In :=
+                LIMIT(0.0, Auto_Q_In, Flow_Range);
+
+        END_IF;
+
+        Q_12 :=
+            LIMIT(0.0, Auto_Q_12, Flow_Range);
+
+        Q_23 :=
+            LIMIT(0.0, Auto_Q_23, Flow_Range);
+
+        Q_Out :=
+            LIMIT(0.0, Auto_Q_Out, Flow_Range);
+
+    20:
+
+        Q_In :=
+            LIMIT(0.0, Manual_Q_In, Flow_Range);
+
+        Q_12 :=
+            LIMIT(0.0, Manual_Q_12, Flow_Range);
+
+        Q_23 :=
+            LIMIT(0.0, Manual_Q_23, Flow_Range);
+
+        Q_Out :=
+            LIMIT(0.0, Manual_Q_Out, Flow_Range);
+
+ELSE
+
+    Q_In := 0.0;
+    Q_12 := 0.0;
+    Q_23 := 0.0;
+    Q_Out := 0.0;
+
+END_CASE;
+
+
+(* SECTION 4 - THREE TANK DIGITAL TWIN *)
+
+IF Sim_Reset THEN
+
+    TK101_Volume := 2.0;
+    TK102_Volume := 2.0;
+    TK103_Volume := 2.0;
+
+    Simulation_Time := 0.0;
+    Total_Inlet := 0.0;
+    Total_Outlet := 0.0;
+
+    DV_In := 0.0;
+    DV_12 := 0.0;
+    DV_23 := 0.0;
+    DV_Out := 0.0;
+
+ELSIF System_Running THEN
+
+    DV_In := MIN(
+        Q_In * Delta_Time,
+        Tank_Capacity - TK101_Volume
+    );
+
+    DV_12 := MIN(
+        MIN(Q_12 * Delta_Time, TK101_Volume),
+        Tank_Capacity - TK102_Volume
+    );
+
+    DV_23 := MIN(
+        MIN(Q_23 * Delta_Time, TK102_Volume),
+        Tank_Capacity - TK103_Volume
+    );
+
+    DV_Out := MIN(
+        Q_Out * Delta_Time,
+        TK103_Volume
+    );
+
+    TK101_Volume :=
+        TK101_Volume + DV_In - DV_12;
+
+    TK102_Volume :=
+        TK102_Volume + DV_12 - DV_23;
+
+    TK103_Volume :=
+        TK103_Volume + DV_23 - DV_Out;
+
+    Total_Inlet := Total_Inlet + DV_In;
+    Total_Outlet := Total_Outlet + DV_Out;
+
+    Simulation_Time :=
+        Simulation_Time + Delta_Time;
+
+ELSE
+
+    DV_In := 0.0;
+    DV_12 := 0.0;
+    DV_23 := 0.0;
+    DV_Out := 0.0;
+
+END_IF;
+
+
+(* SECTION 5 - EQUIPMENT INDICATORS *)
+
+P101_Active := DV_In &gt; 0.0;
+P102_Active := DV_12 &gt; 0.0;
+P103_Active := DV_Out &gt; 0.0;
+Transfer23_Active := DV_23 &gt; 0.0;
+
+
+(* SECTION 6 - TANK LEVELS *)
+
+TK101_Level := TK101_Volume / Tank_Area;
+TK102_Level := TK102_Volume / Tank_Area;
+TK103_Level := TK103_Volume / Tank_Area;
+
+TK101_Percent :=
+    (TK101_Level / Tank_Height) * 100.0;
+
+TK102_Percent :=
+    (TK102_Level / Tank_Height) * 100.0;
+
+TK103_Percent :=
+    (TK103_Level / Tank_Height) * 100.0;
+
+
+(* SECTION 7 - VOLUME CONSERVATION *)
+
+Total_Volume :=
+    TK101_Volume +
+    TK102_Volume +
+    TK103_Volume;
+
+Expected_Volume :=
+    6.0 + Total_Inlet - Total_Outlet;
+
+Balance_Error :=
+    ABS(Total_Volume - Expected_Volume);
+
+Balance_OK :=
+    Balance_Error &lt; 0.000001;
+
+
+(* SECTION 8 - VIRTUAL FLOW MEASUREMENTS *)
+
+IF Delta_Time &gt; 0.0 THEN
+
+    FT101_PV := DV_In / Delta_Time;
+    FT102_PV := DV_12 / Delta_Time;
+    FT103_PV := DV_Out / Delta_Time;
+    FT104_PV := DV_23 / Delta_Time;
+
+ELSE
+
+    FT101_PV := 0.0;
+    FT102_PV := 0.0;
+    FT103_PV := 0.0;
+    FT104_PV := 0.0;
+
+END_IF;
+
+
+(* SECTION 9 - VIRTUAL CURRENT SIGNALS *)
+
+LT101_mA :=
+    4.0 + 16.0 * (TK101_Level / Tank_Height);
+
+LT102_mA :=
+    4.0 + 16.0 * (TK102_Level / Tank_Height);
+
+LT103_mA :=
+    4.0 + 16.0 * (TK103_Level / Tank_Height);
+
+FT101_mA :=
+    4.0 + 16.0 * (FT101_PV / Flow_Range);
+
+FT102_mA :=
+    4.0 + 16.0 * (FT102_PV / Flow_Range);
+
+FT103_mA :=
+    4.0 + 16.0 * (FT103_PV / Flow_Range);
+
+FT104_mA :=
+    4.0 + 16.0 * (FT104_PV / Flow_Range);
+
+PT101_mA :=
+    4.0 + 16.0 * (PT101_PV / Pressure_Range);
+
+AIT101_mA :=
+    4.0 + 16.0 * (AIT101_PV / PH_Range);
+
+
+(* SECTION 10 - INSTRUMENT VALIDATION *)
+
+Instruments_OK :=
+    (LT101_mA &gt;= 4.0) AND (LT101_mA &lt;= 20.0)
+    AND
+    (LT102_mA &gt;= 4.0) AND (LT102_mA &lt;= 20.0)
+    AND
+    (LT103_mA &gt;= 4.0) AND (LT103_mA &lt;= 20.0)
+    AND
+    (FT101_mA &gt;= 4.0) AND (FT101_mA &lt;= 20.0)
+    AND
+    (FT102_mA &gt;= 4.0) AND (FT102_mA &lt;= 20.0)
+    AND
+    (FT103_mA &gt;= 4.0) AND (FT103_mA &lt;= 20.0)
+    AND
+    (FT104_mA &gt;= 4.0) AND (FT104_mA &lt;= 20.0)
+    AND
+    (PT101_mA &gt;= 4.0) AND (PT101_mA &lt;= 20.0)
+    AND
+    (AIT101_mA &gt;= 4.0) AND (AIT101_mA &lt;= 20.0);
+
+
+(* SECTION 11 - ANALOG SCALING *)
+
+LT101_Scaled :=
+    ((LT101_mA - 4.0) / 16.0) * Tank_Height;
+
+LT102_Scaled :=
+    ((LT102_mA - 4.0) / 16.0) * Tank_Height;
+
+LT103_Scaled :=
+    ((LT103_mA - 4.0) / 16.0) * Tank_Height;
+
+FT101_Scaled :=
+    ((FT101_mA - 4.0) / 16.0) * Flow_Range;
+
+FT102_Scaled :=
+    ((FT102_mA - 4.0) / 16.0) * Flow_Range;
+
+FT103_Scaled :=
+    ((FT103_mA - 4.0) / 16.0) * Flow_Range;
+
+FT104_Scaled :=
+    ((FT104_mA - 4.0) / 16.0) * Flow_Range;
+
+PT101_Scaled :=
+    ((PT101_mA - 4.0) / 16.0) * Pressure_Range;
+
+AIT101_Scaled :=
+    ((AIT101_mA - 4.0) / 16.0) * PH_Range;
+
+
+(* SECTION 12 - SCALING VALIDATION *)
+
+LT101_Error :=
+    ABS(LT101_Scaled - TK101_Level);
+
+LT102_Error :=
+    ABS(LT102_Scaled - TK102_Level);
+
+LT103_Error :=
+    ABS(LT103_Scaled - TK103_Level);
+
+Scaling_OK :=
+    Instruments_OK
+    AND (LT101_Error &lt; Scaling_Tolerance)
+    AND (LT102_Error &lt; Scaling_Tolerance)
+    AND (LT103_Error &lt; Scaling_Tolerance)
+    AND (ABS(FT101_Scaled - FT101_PV) &lt; Scaling_Tolerance)
+    AND (ABS(FT102_Scaled - FT102_PV) &lt; Scaling_Tolerance)
+    AND (ABS(FT103_Scaled - FT103_PV) &lt; Scaling_Tolerance)
+    AND (ABS(FT104_Scaled - FT104_PV) &lt; Scaling_Tolerance)
+    AND (ABS(PT101_Scaled - PT101_PV) &lt; Scaling_Tolerance)
+    AND (ABS(AIT101_Scaled - AIT101_PV) &lt; Scaling_Tolerance);
+
+
+(* SECTION 13 - PID PERFORMANCE *)
+
+PID_Absolute_Error :=
+    ABS(PID_SP_Active - LT101_Scaled);
+
+PID_At_Setpoint :=
+    PID_Active
+    AND
+    (PID_Absolute_Error &lt;= PID_Tolerance);
+
+
+(* SECTION 14 - FINAL MODEL VALIDATION *)
+
+Model_OK :=
+    Balance_OK
+    AND Instruments_OK
+    AND Scaling_OK;
+	(* AQUORA M06.7 - HMI Status Messages *)
+
+IF System_Running THEN
+    HMI_System_Status := 'RUNNING';
+ELSE
+    HMI_System_Status := 'STOPPED';
+END_IF;
+
+
+CASE State OF
+
+    10:
+        HMI_Mode_Status := 'AUTOMATIC';
+
+    20:
+        HMI_Mode_Status := 'MANUAL';
+
+ELSE
+    HMI_Mode_Status := 'IDLE';
+
+END_CASE;
+
+
+IF Model_OK THEN
+    HMI_Model_Status := 'VALIDATED';
+ELSE
+    HMI_Model_Status := 'CHECK REQUIRED';
+END_IF;
+(* ====================================== *)
+(* AQUORA M07 - FAULT DIAGNOSTICS          *)
+(* SOFTWARE SIMULATION ONLY               *)
+(* ====================================== *)
+
+
+(* SECTION 1 - VIRTUAL FAULT INJECTION *)
+
+IF Inject_LT101_Fault THEN
+    Diag_LT101_mA := 0.0;
+ELSE
+    Diag_LT101_mA := LT101_mA;
+END_IF;
+
+IF Inject_Flow_Fault THEN
+    Diag_FT101_PV := 0.0;
+ELSE
+    Diag_FT101_PV := FT101_Scaled;
+END_IF;
+
+
+(* SECTION 2 - LEVEL DIAGNOSTICS *)
+
+Alarm_High_Level :=
+    (TK101_Percent &gt;= Alarm_High_Limit)
+    OR
+    (TK102_Percent &gt;= Alarm_High_Limit)
+    OR
+    (TK103_Percent &gt;= Alarm_High_Limit);
+
+Alarm_Low_Level :=
+    (TK101_Percent &lt;= Alarm_Low_Limit)
+    OR
+    (TK102_Percent &lt;= Alarm_Low_Limit)
+    OR
+    (TK103_Percent &lt;= Alarm_Low_Limit);
+
+
+(* SECTION 3 - SENSOR DIAGNOSTICS *)
+
+Alarm_Sensor_Fault :=
+    (Diag_LT101_mA &lt; 3.8)
+    OR
+    (Diag_LT101_mA &gt; 20.5);
+
+
+(* SECTION 4 - FLOW DIAGNOSTICS *)
+
+Diag_Flow_Error :=
+    ABS(FT101_Scaled - Diag_FT101_PV);
+
+Alarm_Flow_Fault :=
+    System_Running
+    AND
+    (Diag_Flow_Error &gt; Alarm_Flow_Tolerance);
+
+
+(* SECTION 5 - MODEL DIAGNOSTICS *)
+
+Alarm_Model_Fault := NOT Model_OK;
+
+
+(* SECTION 6 - PID DIAGNOSTICS *)
+
+IF Sim_Reset OR NOT PID_Active THEN
+
+    Diag_PID_Time := 0.0;
+
+ELSE
+
+    Diag_PID_Time :=
+        Diag_PID_Time + Delta_Time;
+
+END_IF;
+
+Alarm_PID_Deviation :=
+    PID_Active
+    AND (Diag_PID_Time &gt;= 180.0)
+    AND
+    (PID_Absolute_Error &gt; Alarm_PID_Tolerance);
+
+
+(* SECTION 7 - ALARM BITMASK *)
+
+Alarm_Mask := WORD#0;
+
+IF Alarm_High_Level THEN
+    Alarm_Mask := Alarm_Mask OR WORD#1;
+END_IF;
+
+IF Alarm_Low_Level THEN
+    Alarm_Mask := Alarm_Mask OR WORD#2;
+END_IF;
+
+IF Alarm_Sensor_Fault THEN
+    Alarm_Mask := Alarm_Mask OR WORD#4;
+END_IF;
+
+IF Alarm_Flow_Fault THEN
+    Alarm_Mask := Alarm_Mask OR WORD#8;
+END_IF;
+
+IF Alarm_Model_Fault THEN
+    Alarm_Mask := Alarm_Mask OR WORD#16;
+END_IF;
+
+IF Alarm_PID_Deviation THEN
+    Alarm_Mask := Alarm_Mask OR WORD#32;
+END_IF;
+
+
+(* SECTION 8 - NEW ALARM DETECTION *)
+
+Alarm_New_Mask :=
+    Alarm_Mask AND NOT Alarm_Previous_Mask;
+
+Alarm_Active :=
+    Alarm_Mask &lt;&gt; WORD#0;
+
+
+(* SECTION 9 - ALARM MANAGEMENT *)
+
+IF Sim_Reset THEN
+
+    Alarm_Count := 0;
+    Alarm_Last_Time := 0.0;
+
+    Alarm_Unacknowledged := FALSE;
+    Alarm_Acknowledge := FALSE;
+
+    Alarm_Previous_Mask := WORD#0;
+
+ELSE
+
+    IF Alarm_Acknowledge THEN
+
+        Alarm_Unacknowledged := FALSE;
+        Alarm_Acknowledge := FALSE;
+
+    END_IF;
+
+    IF Alarm_New_Mask &lt;&gt; WORD#0 THEN
+
+        Alarm_Count := Alarm_Count + 1;
+
+        Alarm_Last_Time := Simulation_Time;
+
+        Alarm_Unacknowledged := TRUE;
+
+    END_IF;
+
+    Alarm_Previous_Mask := Alarm_Mask;
+
+END_IF;
+
+
+(* SECTION 10 - DIAGNOSTIC STATUS *)
+
+Diagnostics_OK := NOT Alarm_Active;
+
+IF Alarm_Unacknowledged THEN
+
+    Diagnostics_Status := 'UNACKNOWLEDGED ALARM';
+
+ELSIF Alarm_Active THEN
+
+    Diagnostics_Status := 'ACTIVE ALARM';
+
+ELSE
+
+    Diagnostics_Status := 'NORMAL';
+
+END_IF;</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PLC_PRG
+VAR
+    (* Simulation controls *)
+    Sim_Run : BOOL := FALSE;
+    Sim_Reset : BOOL := FALSE;
+
+    (* Operating modes *)
+    Auto_Mode : BOOL := TRUE;
+    State : INT := 0;
+    Run_Armed : BOOL := TRUE;
+
+    System_Running : BOOL := FALSE;
+    Auto_Active : BOOL := FALSE;
+    Manual_Active : BOOL := FALSE;
+    Mode_Change_Pending : BOOL := FALSE;
+
+    (* Simulation timing *)
+    Delta_Time : LREAL := 0.1;
+    Simulation_Time : LREAL := 0.0;
+
+    (* Tank geometry *)
+    Tank_Area : LREAL := 2.0;
+    Tank_Height : LREAL := 5.0;
+    Tank_Capacity : LREAL := 10.0;
+
+    (* Tank volumes *)
+    TK101_Volume : LREAL := 2.0;
+    TK102_Volume : LREAL := 2.0;
+    TK103_Volume : LREAL := 2.0;
+
+    (* Tank levels *)
+    TK101_Level : LREAL := 1.0;
+    TK102_Level : LREAL := 1.0;
+    TK103_Level : LREAL := 1.0;
+
+    (* Tank percentages *)
+    TK101_Percent : LREAL := 20.0;
+    TK102_Percent : LREAL := 20.0;
+    TK103_Percent : LREAL := 20.0;
+
+    (* Automatic flow profile *)
+    Auto_Q_In : LREAL := 0.10;
+    Auto_Q_12 : LREAL := 0.06;
+    Auto_Q_23 : LREAL := 0.04;
+    Auto_Q_Out : LREAL := 0.02;
+
+    (* Manual flow commands *)
+    Manual_Q_In : LREAL := 0.0;
+    Manual_Q_12 : LREAL := 0.0;
+    Manual_Q_23 : LREAL := 0.0;
+    Manual_Q_Out : LREAL := 0.0;
+
+    (* Active virtual flows *)
+    Q_In : LREAL := 0.0;
+    Q_12 : LREAL := 0.0;
+    Q_23 : LREAL := 0.0;
+    Q_Out : LREAL := 0.0;
+
+    (* Transferred volumes *)
+    DV_In : LREAL := 0.0;
+    DV_12 : LREAL := 0.0;
+    DV_23 : LREAL := 0.0;
+    DV_Out : LREAL := 0.0;
+
+    (* Virtual equipment indicators *)
+    P101_Active : BOOL := FALSE;
+    P102_Active : BOOL := FALSE;
+    P103_Active : BOOL := FALSE;
+    Transfer23_Active : BOOL := FALSE;
+
+    (* Volume balance *)
+    Total_Volume : LREAL := 6.0;
+    Total_Inlet : LREAL := 0.0;
+    Total_Outlet : LREAL := 0.0;
+    Expected_Volume : LREAL := 6.0;
+    Balance_Error : LREAL := 0.0;
+    Balance_OK : BOOL := TRUE;
+
+    (* Virtual measurements *)
+    FT101_PV : LREAL := 0.0;
+    FT102_PV : LREAL := 0.0;
+    FT103_PV : LREAL := 0.0;
+    FT104_PV : LREAL := 0.0;
+
+    PT101_PV : LREAL := 1.0;
+    AIT101_PV : LREAL := 7.0;
+
+    (* Virtual current signals *)
+    LT101_mA : LREAL := 4.0;
+    LT102_mA : LREAL := 4.0;
+    LT103_mA : LREAL := 4.0;
+
+    FT101_mA : LREAL := 4.0;
+    FT102_mA : LREAL := 4.0;
+    FT103_mA : LREAL := 4.0;
+    FT104_mA : LREAL := 4.0;
+
+    PT101_mA : LREAL := 4.0;
+    AIT101_mA : LREAL := 4.0;
+
+    (* Instrument ranges *)
+    Flow_Range : LREAL := 0.2;
+    Pressure_Range : LREAL := 5.0;
+    PH_Range : LREAL := 14.0;
+
+    Instruments_OK : BOOL := FALSE;
+
+    (* Scaled engineering values *)
+    LT101_Scaled : LREAL := 1.0;
+    LT102_Scaled : LREAL := 1.0;
+    LT103_Scaled : LREAL := 1.0;
+
+    FT101_Scaled : LREAL := 0.0;
+    FT102_Scaled : LREAL := 0.0;
+    FT103_Scaled : LREAL := 0.0;
+    FT104_Scaled : LREAL := 0.0;
+
+    PT101_Scaled : LREAL := 0.0;
+    AIT101_Scaled : LREAL := 0.0;
+
+    (* Model validation *)
+    Scaling_Tolerance : LREAL := 0.000001;
+
+    LT101_Error : LREAL := 0.0;
+    LT102_Error : LREAL := 0.0;
+    LT103_Error : LREAL := 0.0;
+
+    Scaling_OK : BOOL := FALSE;
+    Model_OK : BOOL := FALSE;
+
+    (* M05 - Virtual PID Controller *)
+    PID_Enable : BOOL := TRUE;
+    PID_Active : BOOL := FALSE;
+
+    PID_Setpoint : LREAL := 2.5;
+    PID_SP_Active : LREAL := 2.5;
+    PID_PV : LREAL := 1.0;
+    PID_Previous_PV : LREAL := 1.0;
+    PID_Error : LREAL := 0.0;
+
+    PID_Kp : LREAL := 0.16;
+    PID_Ki : LREAL := 0.0032;
+    PID_Kd : LREAL := 0.0;
+
+    PID_P : LREAL := 0.0;
+    PID_I : LREAL := 0.0;
+    PID_D : LREAL := 0.0;
+
+    PID_I_Candidate : LREAL := 0.0;
+    PID_Bias : LREAL := 0.06;
+
+    PID_Raw_Output : LREAL := 0.0;
+    PID_Output : LREAL := 0.0;
+    PID_Output_Percent : LREAL := 0.0;
+
+    PID_Min : LREAL := 0.0;
+    PID_Max : LREAL := 0.2;
+
+    PID_Saturated : BOOL := FALSE;
+    PID_AntiWindup : BOOL := FALSE;
+
+    (* Performance indicators *)
+    PID_Tolerance : LREAL := 0.05;
+    PID_At_Setpoint : BOOL := FALSE;
+    PID_Absolute_Error : LREAL := 0.0;
+    PID_IAE : LREAL := 0.0;
+    (* HMI status messages *)
+    HMI_System_Status : STRING(30) := 'STOPPED';
+    HMI_Mode_Status : STRING(30) := 'IDLE';
+    HMI_Model_Status : STRING(30) := 'CHECKING';
+	    (* AQUORA M07 - Virtual Fault Diagnostics *)
+
+    (* Virtual fault injection commands *)
+    Inject_LT101_Fault : BOOL := FALSE;
+    Inject_Flow_Fault : BOOL := FALSE;
+
+    (* Independent diagnostic feedback signals *)
+    Diag_LT101_mA : LREAL := 4.0;
+    Diag_FT101_PV : LREAL := 0.0;
+    Diag_Flow_Error : LREAL := 0.0;
+
+    (* Diagnostic thresholds *)
+    Alarm_High_Limit : LREAL := 90.0;
+    Alarm_Low_Limit : LREAL := 10.0;
+    Alarm_Flow_Tolerance : LREAL := 0.01;
+    Alarm_PID_Tolerance : LREAL := 0.20;
+    Diag_PID_Time : LREAL := 0.0;
+
+    (* Individual alarms *)
+    Alarm_High_Level : BOOL := FALSE;
+    Alarm_Low_Level : BOOL := FALSE;
+    Alarm_Sensor_Fault : BOOL := FALSE;
+    Alarm_Flow_Fault : BOOL := FALSE;
+    Alarm_Model_Fault : BOOL := FALSE;
+    Alarm_PID_Deviation : BOOL := FALSE;
+
+    (* Alarm management *)
+    Alarm_Active : BOOL := FALSE;
+    Alarm_Acknowledge : BOOL := FALSE;
+    Alarm_Unacknowledged : BOOL := FALSE;
+
+    Alarm_Count : UDINT := 0;
+    Alarm_Mask : WORD := 0;
+    Alarm_Previous_Mask : WORD := 0;
+    Alarm_New_Mask : WORD := 0;
+
+    Alarm_Last_Time : LREAL := 0.0;
+
+    (* Diagnostic status *)
+    Diagnostics_OK : BOOL := TRUE;
+    Diagnostics_Status : STRING(40) := 'NORMAL';
+END_VAR</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.22.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.22.0 (CAA Technical Workgroup)" />
+                <Library Name="#Standard" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="Standard, * (System)" />
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <Library Name="#System_VisuElems" Namespace="VisuElems" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElems, 4.10.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemMeter" Namespace="VisuElemMeter" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemMeter, 4.10.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemsSpecialControls" Namespace="VisuElemsSpecialControls" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsSpecialControls, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemsWinControls" Namespace="VisuElemsWinControls" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsWinControls, 4.10.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemTextEditor" Namespace="VisuElemTextEditor" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemTextEditor, 4.8.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemTrace" Namespace="VisuElemTrace" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemTrace, 4.10.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuNativeControl" Namespace="VisuNativeControl" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuNativeControl, 4.9.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemsAlarm" Namespace="VisuElemsAlarm" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsAlarm, 4.10.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemCamDisplayer" Namespace="VisuElemCamDisplayer" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemCamDisplayer, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElem3DPath" Namespace="VisuElem3DPath" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElem3DPath, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemsDateTime" Namespace="VisuElemsDateTime" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsDateTime, 4.9.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuElemXYChart" Namespace="VisuElemXYChart" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemXYChart, 4.10.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#System_VisuInputs" Namespace="VisuInputs" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuInputs, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+                <Library Name="#VisuDialogs" Namespace="VisuDialogs" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="VisuDialogs, * (System)" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.22.0 (System)" />
+                  <PlaceholderRedirection Placeholder="Standard64" Redirection="Standard64, 3.5.20.0 (System)" />
+                  <PlaceholderRedirection Placeholder="StringUtils" Redirection="StringUtils, 3.5.22.0 (System)" />
+                  <PlaceholderRedirection Placeholder="Util" Redirection="Util, 3.5.22.0 (System)" />
+                  <PlaceholderRedirection Placeholder="Collections" Redirection="Collections, 3.5.17.0 (System)" />
+                </PlaceholderRedirections>
+                <addData />
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/buildproperties" handleUnknown="implementation">
+              <BuildProperties>
+                <CompilerDefines>GENERATE_OVERLAY_VISU,VISU_USEPROPERTYINFO</CompilerDefines>
+              </BuildProperties>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4097</Type>
+                  <Id>0000 000a</Id>
+                  <Version>3.5.22.50</Version>
+                </DeviceIdentification>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="0">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="769" interface="SafetyInterface" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet />
+                <DriverInfo />
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations />
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+      <Libraries>
+        <Library Name="#System_VisuElems" Namespace="VisuElems" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElems, 4.10.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemMeter" Namespace="VisuElemMeter" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemMeter, 4.10.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemsSpecialControls" Namespace="VisuElemsSpecialControls" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsSpecialControls, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemsWinControls" Namespace="VisuElemsWinControls" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsWinControls, 4.10.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemTextEditor" Namespace="VisuElemTextEditor" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemTextEditor, 4.8.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemTrace" Namespace="VisuElemTrace" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemTrace, 4.10.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuNativeControl" Namespace="VisuNativeControl" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuNativeControl, 4.9.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemsAlarm" Namespace="VisuElemsAlarm" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsAlarm, 4.10.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemCamDisplayer" Namespace="VisuElemCamDisplayer" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemCamDisplayer, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElem3DPath" Namespace="VisuElem3DPath" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElem3DPath, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemsDateTime" Namespace="VisuElemsDateTime" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsDateTime, 4.9.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuElemXYChart" Namespace="VisuElemXYChart" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemXYChart, 4.10.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <Library Name="#System_VisuInputs" Namespace="VisuInputs" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuInputs, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+        <PlaceholderRedirections>
+          <PlaceholderRedirection Placeholder="CmpTraceMgr" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysCpuHandling" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpDynamicText" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="Standard64" Redirection="Standard64, 3.5.20.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpVisuHandler" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpIecTask" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTimeCore" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysShm" Redirection="SysShm, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTarget" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpWebServer Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpSchedule" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpBinTagUtilIec" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpCrypto Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysFile" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysSem" Redirection="SysSem, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpCodeMeter" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysProcess" Redirection="SysProcess, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="Component Manager" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTask" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysShm Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysSem Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpUserMgr Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTime" Redirection="SysTime, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysProcess Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CAA Storage Imp" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CAA Storage" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="StringUtils" Redirection="StringUtils, 3.5.22.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpSrv" Redirection="CmpSrv, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CAA MemBlockMan" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="Util" Redirection="Util, 3.5.22.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpLog" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpApp" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="Collections" Redirection="Collections, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpBitmapPool" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpEventMgr" Redirection="CmpEventMgr, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysTimeRtc" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="Rts Service Handler" Redirection="Rts Service Handler, 3.5.17.0 (3S - Smart Software Solutions GmbH)" />
+          <PlaceholderRedirection Placeholder="CAA FB Factory" Redirection="CAA FB Factory, 3.5.19.0 (CAA Technical Workgroup)" />
+          <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.22.0 (System)" />
+          <PlaceholderRedirection Placeholder="CmpEventMgr Implementation" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="CAA Types" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+          <PlaceholderRedirection Placeholder="SysMem" Redirection="NotImplementedByDevice, 3.5.17.0 (System)" />
+        </PlaceholderRedirections>
+        <addData />
+      </Libraries>
+    </data>
+  </addData>
+</project>

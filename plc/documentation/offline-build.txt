@@ -1,0 +1,11 @@
+CODESYS V3.5 SP22 Patch 5 | 2026-12-13
+Offline build transcript, isolated copy of the native project. No PLC connection.
+
+------ Build started: Application: Device.Sim.Device.Application -------
+Typify code...
+Inconsistent configuration of input actions : The input action 'write variable' should only occur once per input event
+Inconsistent configuration of input actions : The input action 'write variable' should only occur once per input event
+Compile complete -- 0 errors, 2 warnings
+Additional code checks
+Additional code checks ...
+Additional code checks complete -- 0 errors
