@@ -1,4 +1,16 @@
-<p align="center"><img src="assets/branding/aquora.svg" alt="AQUORA: Virtual process control and engineering lab" width="1100"></p>
+![AQUORA | Engineering case study](assets/showcase/cover.png)
+
+[Watch the demo](documentation/media/aquora-engineering-documentary-preview.mp4) · [Read the technical report](documentation/AQUORA_Engineering_Manual.pdf) · [Browse source screenshots](documentation/10-media-and-gallery.md) · [Inspect validation](documentation/08-validation.md) · [Development process](assets/showcase/PROCESS.md)
+
+[![Open the AQUORA demo](documentation/media/aquora-preview-poster.webp)](documentation/media/aquora-engineering-documentary-preview.mp4)
+
+The MP4 is a silent edited preview with original editorial illustrations and an actual browser recording of the independent Python simulator. It is not native PLC footage.
+
+### Evidence at a glance
+
+- Native CODESYS and independent Python branches.
+- 2.5 m reference step; 107.2 simulated seconds to settle.
+- No live connection between simulator and PLC.
 
 <h1 align="center">AQUORA | Intelligent Water Treatment &amp; Process Control System</h1>
 
