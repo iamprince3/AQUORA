@@ -6,6 +6,8 @@
 
 The MP4 is a silent edited preview with original editorial illustrations and an actual browser recording of the independent Python simulator. It is not native PLC footage.
 
+[Restore the native project and verify checksums](RESTORE.md)
+
 ### Evidence at a glance
 
 - Native CODESYS and independent Python branches.
@@ -113,4 +115,4 @@ The untouched project file was recovered from the author's Windows checkout. An 
 - Future work: document the exact CODESYS device/library versions, capture native automatic/manual fault-and-acknowledgement tests, verify indicator mapping, and compare matched PLC/Python traces. A live bridge, water chemistry and production safety remain outside this release.
 
 **Developer:** Prince Kumar · Electrical Engineering
-**License:** None assigned.
+**License:** [MIT for original software](LICENSE); [scope and third-party rights](LICENSE-SCOPE.md).
