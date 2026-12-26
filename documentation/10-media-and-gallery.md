@@ -60,3 +60,7 @@ The [development screenshot catalog](../assets/screenshots/README.md) records al
 2. For research captures, include mode, simulated seconds, the alarm mask and the evidence file's provenance. Omit workspaces, file paths, and account details.
 3. Check copied media for decode errors, visually inspect representative frames before release, and pair motion with stills and readable engineering notes.
 4. For native verification, reopen the [actual project and offline evidence](../plc/README.md). Record a clean native runtime separately before treating an operator sequence as newly tested.
+
+## 10.5 Additional saved Windows-local browser evidence
+
+[Eight original captures and SHA-256 provenance](../assets/screenshots/historical-python-scada/README.md). These static Python simulator views are not native PLC screenshots or a new runtime test.

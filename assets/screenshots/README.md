@@ -48,3 +48,7 @@
 | [23 · Scada browser process overview](23-scada-browser-process-overview.webp) | Independent Python dashboard running locally at 49 s. |
 | [24 · Scada browser trends and diagnostics](24-scada-browser-trends-and-diagnostics.webp) | Python trend graph, diagnostic lab and virtual instrumentation at 67 s. |
 
+
+## Additional historical Python SCADA capture sequence
+
+[Eight genuine Windows-local browser captures](historical-python-scada/README.md): idle, running, trends, virtual instrumentation, configuration, active virtual faults, acknowledgement and historical archive. These supplement the original 24 development captures and the separate six runtime images.

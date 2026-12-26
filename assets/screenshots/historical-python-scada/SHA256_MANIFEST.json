@@ -1,0 +1,93 @@
+{
+  "scope": "Actual saved browser capture bytes; no recapture or generation",
+  "files": [
+    {
+      "file": "scada_01_overview_initial.png",
+      "source": "scada_01_overview_initial.png",
+      "sha256": "a0a6d89c579794626785ba31433f53b341cabe253b95bb7765ebaad65ac81346",
+      "bytes": 80454,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "description": "Stopped/idle dashboard with initial tank values."
+    },
+    {
+      "file": "scada_02_running_tanks.png",
+      "source": "scada_02_running_tanks.png",
+      "sha256": "65567f4c896bb2621b3e806291e62b333e4edf430cbf1ac4959aeccb559ec93f",
+      "bytes": 88615,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "description": "Automatic running dashboard at 8 simulated seconds."
+    },
+    {
+      "file": "scada_03_live_trends.png",
+      "source": "scada_03_live_trends.png",
+      "sha256": "229f4aa56597448a77290fa50fa21e60cf128a3e5f44d10a55dd7c771ebda194",
+      "bytes": 89187,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "description": "Automatic state, rising levels and live trends at 14 simulated seconds."
+    },
+    {
+      "file": "scada_04_instruments.png",
+      "source": "scada_04_instruments.png",
+      "sha256": "79866bd78e506ca3d9ce3dea9b87d610e175ab33de21a629b9e913cb98f3f76c",
+      "bytes": 97746,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "description": "Virtual instrumentation and historian panels; measured virtual values only."
+    },
+    {
+      "file": "scada_05_config_applied.png",
+      "source": "scada_05_config_applied.png",
+      "sha256": "b4ebae2da6d56f5efb4a96589c1d0583b6d83bc292f27428d47990ad61c1d8a5",
+      "bytes": 92230,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "description": "Automatic state and applied configuration at 23 simulated seconds."
+    },
+    {
+      "file": "scada_06_fault_diagnostics.png",
+      "source": "scada_06_fault_diagnostics.png",
+      "sha256": "7382577283318512b0658e7b287c28b4029e7e667e20303e79462ce7a8e8a7de",
+      "bytes": 91748,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "description": "Injected level/flow faults visibly active; alarm mask 12."
+    },
+    {
+      "file": "scada_07_alarm_acknowledged.png",
+      "source": "scada_07_alarm_acknowledged.png",
+      "sha256": "677f709e303be2ccb4fa0461d8e91a02147aeb7654ad09a03a3b6e3c363f7526",
+      "bytes": 92601,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "description": "Post-acknowledgement view; virtual fault indications remain active. No claim of clearance from this still."
+    },
+    {
+      "file": "scada_08_historian_archive.png",
+      "source": "scada_08_historian_archive.png",
+      "sha256": "8e0c3d812c5d5bcff076d47e927f6f1124ec01aa3af6332b4ed45175f4c85213",
+      "bytes": 87013,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "description": "Selected historical experiment trends and virtual instrumentation."
+    }
+  ]
+}
